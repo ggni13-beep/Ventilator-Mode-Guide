@@ -169,7 +169,7 @@ function additionalFunction(r){
  const d=r.device,m=r.mode,has=(...names)=>names.includes(m);let title='',items=[],note='';
  if(d==="Puritan Bennett (PB) 980"&&has("SPON-PSV","Spon-PAV+")){
    title="TC（Tube Compensation）";
-   items=["TC Compensation（1–100%）"];
+   items=["TC Compensation（%）"];
    note="適用於此 spontaneous mode；實際可用範圍請依設備軟體版本及原廠操作手冊確認。";
  }
  else if(d==="Dräger Savina 300"&&m==="SPN-CPAP/PS"){
@@ -184,7 +184,7 @@ function additionalFunction(r){
  }
  else if(d==="Dräger Evita V800"&&has("SPN-CPAP/PS","SPN-PPS","SPN-CPAP/VS","PC-SIMV+PS","VC-SIMV+PS","PC-SIMV+","PC-APRV","VC-MMV")){
    title="ATC（Automatic Tube Compensation）";
-   items=["ATC：ON / OFF","Compensation（0–100%）"];
+   items=["ATC：ON / OFF","Compensation（%）"];
    note="依設備設定及軟體版本確認各模式中的 ATC 可用性。";
  }
  else if(d==="Dräger Babylog VN500"&&has("PC-SIMV+PS","PSV","SPN-CPAP/PS          (Non-invasive)")){
@@ -199,7 +199,7 @@ function additionalFunction(r){
  }
  else if(d==="Nihon Kohden NKV-550"&&has("A/C (PC)","PC-SIMV+PS","SPONT/PS","SPONT/APRV","SPONT/CPAP")){
    title="Tube Compensation";
-   items=["Tube Compensation：ON / OFF","Compensation（0–100%）"];
+   items=["Tube Compensation：ON / OFF","Compensation（%）"];
    note="先列於壓力控制及自發呼吸相關模式；PRVC、VS 等模式不在本次標示範圍。請依軟體版本及原廠手冊核對。";
  }
  if(!title)return '';
