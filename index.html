@@ -210,7 +210,12 @@ function renderMeasurements(value){
  if(!raw)return '<div class="text-box">尚無資料</div>';
  const notePattern=/\(?\s*Cst\s*[,，、]\s*Raw\s*[,，、]\s*Pplat\s*[:：][^)]*\)?/i;
  const hasNote=notePattern.test(raw);
- const metrics=raw.replace(notePattern,'').replace(/[\r\n]+/g,' ').split(/[,，、]/).map(x=>x.trim()).filter(Boolean);
+ const clean=raw.replace(notePattern,'').trim();
+ // AVEA Nasal CPAP/IMV: keep each NCPAP/NIPPV statement as one complete line, not comma-separated chips.
+ const groupedLines=/NCPAP\s*mode\s*:/i.test(clean)&&/NIPPV\s*mode\s*:/i.test(clean);
+ const metrics=groupedLines
+   ? clean.split(/[\r\n]+/).map(x=>x.trim()).filter(Boolean)
+   : clean.replace(/[\r\n]+/g,' ').split(/[,，、]/).map(x=>x.trim()).filter(Boolean);
  const chipsHtml=metrics.map(x=>'<span class="measurement-chip">'+escapeHtml(x)+'</span>').join('');
  const alertHtml=hasNote?'<div class="measurement-alert">Cst、Raw、Pplat 測量時機：固定星期一、四；ARDS * QD</div>':'';
  return '<div class="measurement-chips">'+(chipsHtml||'<span class="measurement-chip">尚無資料</span>')+'</div>'+alertHtml;
